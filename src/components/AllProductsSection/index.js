@@ -28,13 +28,17 @@ class AllProductsSection extends Component {
   componentDidMount() {
     this.getProducts()
   }
+  updateActiveOptionId=activeOptionId=>{
+    this.setState({activeOptionId}, this.getProducts)
+  }
 
   getProducts = async () => {
+    const {activeOptionId} = this.state
     this.setState({
       isLoading: true,
     })
     const jwtToken = Cookies.get('jwt_token')
-    const apiUrl = 'https://apis.ccbp.in/products'
+    const apiUrl = `https://apis.ccbp.in/products?sort_by=${activeOptionId}`
     const options = {
       headers: {
         Authorization: `Bearer ${jwtToken}`,
@@ -63,7 +67,7 @@ class AllProductsSection extends Component {
     const {productsList ,activeOptionId} = this.state
     return (
       <>
-        <ProductsHeader  sortbyOptions={sortbyOptions} activeOptionId={activeOptionId}/>
+        <ProductsHeader  sortbyOptions={sortbyOptions} updateActiveOptionId ={this.updateActiveOptionId} activeOptionId={activeOptionId}/>
         <ul className="products-list">
           {productsList.map(product => (
             <ProductCard productData={product} key={product.id} />
